@@ -244,16 +244,16 @@ Currently, this feature is **only** available in Kitty and Ghostty terminals on 
 
 #### Animated Emotes
 
-Kitty plays animated emotes itself. Ghostty accepts the animation commands but does not play them, so in Ghostty Chatuino swaps the frames itself. The `emote_animation` setting controls this:
+Kitty and Ghostty 1.4 and newer play animated emotes themselves. Older Ghostty versions accept the animation commands but do not play them, so there Chatuino swaps the frames itself. The `emote_animation` setting controls this:
 
 | Value | Behavior |
 | ----- | -------- |
-| `auto` | `native` in Kitty, `client` in all other terminals (default) |
+| `auto` | `native` in Kitty and Ghostty 1.4+, `client` in all other terminals, including inside tmux (default) |
 | `native` | All frames are sent to the terminal, which plays the animation |
 | `client` | Chatuino swaps frames itself. Only emotes currently on screen are animated |
 | `off` | Animated emotes show their first frame only |
 
-With `client`, each emote is updated at most 15 times per second and at most 600 frame updates are sent per second in total. With many animated emotes on screen, updates become less frequent, but playback speed stays the same. In Ghostty this costs roughly 1.5% CPU per 100 frame updates per second.
+With `client`, each emote is updated at most 15 times per second and at most 600 frame updates are sent per second in total. With many animated emotes on screen, updates become less frequent, but playback speed stays the same. In Ghostty 1.3 this costs roughly 1.5% CPU per 100 frame updates per second.
 
 #### Image Size
 

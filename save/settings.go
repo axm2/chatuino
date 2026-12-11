@@ -13,9 +13,9 @@ import (
 
 // Emote animation modes, see ChatSettings.EmoteAnimation.
 const (
-	EmoteAnimationAuto   = "auto"   // native in kitty, client side elsewhere
+	EmoteAnimationAuto   = "auto"   // native in kitty and Ghostty 1.4+, client side elsewhere
 	EmoteAnimationNative = "native" // terminal plays animations (kitty graphics animation)
-	EmoteAnimationClient = "client" // Chatuino swaps frames (terminals without animation support, e.g. Ghostty)
+	EmoteAnimationClient = "client" // Chatuino swaps frames (terminals without animation support, e.g. Ghostty < 1.4)
 	EmoteAnimationOff    = "off"    // first frame only
 )
 

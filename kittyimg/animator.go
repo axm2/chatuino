@@ -15,7 +15,7 @@ const (
 	// AnimationNative sends all frames to the terminal, which plays them (kitty).
 	AnimationNative AnimationMode = iota
 	// AnimationClient sends only the first frame, Chatuino swaps frames itself.
-	// For terminals without native animation support (Ghostty).
+	// For terminals without native animation support (e.g. Ghostty before 1.4).
 	AnimationClient
 	// AnimationOff displays the first frame only.
 	AnimationOff

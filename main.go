@@ -10,6 +10,7 @@ import (
 	"net/mail"
 	"os"
 	"os/signal"
+	"strings"
 	"syscall"
 	"time"
 
@@ -27,6 +28,7 @@ import (
 	"github.com/rs/zerolog/log"
 	"github.com/spf13/afero"
 	"github.com/zalando/go-keyring"
+	"golang.org/x/mod/semver"
 
 	tea "charm.land/bubbletea/v2"
 	"github.com/cli/browser"
@@ -505,9 +507,10 @@ func setupLogFile() (*os.File, error) {
 	return f, nil
 }
 
-// emoteAnimationMode resolves the emote_animation setting. Auto uses the terminals native
-// animation support in kitty and swaps frames client side in other terminals (Ghostty
-// accepts, but does not play kitty animations).
+// emoteAnimationMode resolves the emote_animation setting. Auto uses the terminal's
+// native animation support where it plays kitty animations (kitty, Ghostty 1.4 and
+// newer) and swaps frames client side in other terminals (older Ghostty accepts, but
+// does not play kitty animations).
 func emoteAnimationMode(setting string) kittyimg.AnimationMode {
 	switch setting {
 	case save.EmoteAnimationNative:
@@ -522,5 +525,30 @@ func emoteAnimationMode(setting string) kittyimg.AnimationMode {
 		return kittyimg.AnimationNative
 	}
 
+	if playsGhosttyAnimations(os.Getenv("TERM_PROGRAM"), os.Getenv("TERM_PROGRAM_VERSION")) {
+		return kittyimg.AnimationNative
+	}
+
 	return kittyimg.AnimationClient
+}
+
+// ghosttyNativeAnimationVersion is the first Ghostty release that plays kitty
+// graphics animations.
+const ghosttyNativeAnimationVersion = "v1.4.0"
+
+// playsGhosttyAnimations reports whether the terminal is a Ghostty that plays
+// kitty animations itself. Ghostty sets TERM_PROGRAM and TERM_PROGRAM_VERSION;
+// inside tmux they are replaced by tmux's, so tmux keeps client side animation.
+// Pre-release builds of 1.4.0 and unparsable versions count as older.
+func playsGhosttyAnimations(program, version string) bool {
+	if program != "ghostty" {
+		return false
+	}
+
+	v := "v" + strings.TrimPrefix(version, "v")
+	if !semver.IsValid(v) {
+		return false
+	}
+
+	return semver.Compare(v, ghosttyNativeAnimationVersion) >= 0
 }
